@@ -1134,6 +1134,7 @@ show_full_scans_stmt ::=
 
 show_statement_hints_stmt ::=
 	'SHOW' 'STATEMENT' 'HINTS' 'FOR' string_or_placeholder opt_with_show_hints_options
+	| 'SHOW' 'ALL' 'STATEMENT' 'HINTS' opt_with_show_hints_options
 
 show_default_privileges_stmt ::=
 	'SHOW' 'DEFAULT' 'PRIVILEGES' opt_for_roles opt_in_schema
@@ -4019,6 +4020,8 @@ show_users_option ::=
 
 show_hints_options ::=
 	'DETAILS'
+	| 'STATUS'
+	| 'CREATE'
 
 type_func_name_no_crdb_extra_keyword ::=
 	'AUTHORIZATION'

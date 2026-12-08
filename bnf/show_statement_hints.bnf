@@ -1,4 +1,15 @@
 show_statement_hints_stmt ::=
-	'SHOW' 'STATEMENT' 'HINTS' 'FOR' string_or_placeholder 'WITH' 'DETAILS' ( ( ',' ( 'DETAILS' ) ) )*
-	| 'SHOW' 'STATEMENT' 'HINTS' 'FOR' string_or_placeholder 'WITH' 'OPTIONS' '(' 'DETAILS' ( ( ',' ( 'DETAILS' ) ) )* ')'
+	'SHOW' 'STATEMENT' 'HINTS' 'FOR' string_or_placeholder 'WITH' 'DETAILS' ( ( ',' ( 'DETAILS' | 'STATUS' | 'CREATE' ) ) )*
+	| 'SHOW' 'STATEMENT' 'HINTS' 'FOR' string_or_placeholder 'WITH' 'STATUS' ( ( ',' ( 'DETAILS' | 'STATUS' | 'CREATE' ) ) )*
+	| 'SHOW' 'STATEMENT' 'HINTS' 'FOR' string_or_placeholder 'WITH' 'CREATE' ( ( ',' ( 'DETAILS' | 'STATUS' | 'CREATE' ) ) )*
+	| 'SHOW' 'STATEMENT' 'HINTS' 'FOR' string_or_placeholder 'WITH' 'OPTIONS' '(' 'DETAILS' ( ( ',' ( 'DETAILS' | 'STATUS' | 'CREATE' ) ) )* ')'
+	| 'SHOW' 'STATEMENT' 'HINTS' 'FOR' string_or_placeholder 'WITH' 'OPTIONS' '(' 'STATUS' ( ( ',' ( 'DETAILS' | 'STATUS' | 'CREATE' ) ) )* ')'
+	| 'SHOW' 'STATEMENT' 'HINTS' 'FOR' string_or_placeholder 'WITH' 'OPTIONS' '(' 'CREATE' ( ( ',' ( 'DETAILS' | 'STATUS' | 'CREATE' ) ) )* ')'
 	| 'SHOW' 'STATEMENT' 'HINTS' 'FOR' string_or_placeholder 
+	| 'SHOW' 'ALL' 'STATEMENT' 'HINTS' 'WITH' 'DETAILS' ( ( ',' ( 'DETAILS' | 'STATUS' | 'CREATE' ) ) )*
+	| 'SHOW' 'ALL' 'STATEMENT' 'HINTS' 'WITH' 'STATUS' ( ( ',' ( 'DETAILS' | 'STATUS' | 'CREATE' ) ) )*
+	| 'SHOW' 'ALL' 'STATEMENT' 'HINTS' 'WITH' 'CREATE' ( ( ',' ( 'DETAILS' | 'STATUS' | 'CREATE' ) ) )*
+	| 'SHOW' 'ALL' 'STATEMENT' 'HINTS' 'WITH' 'OPTIONS' '(' 'DETAILS' ( ( ',' ( 'DETAILS' | 'STATUS' | 'CREATE' ) ) )* ')'
+	| 'SHOW' 'ALL' 'STATEMENT' 'HINTS' 'WITH' 'OPTIONS' '(' 'STATUS' ( ( ',' ( 'DETAILS' | 'STATUS' | 'CREATE' ) ) )* ')'
+	| 'SHOW' 'ALL' 'STATEMENT' 'HINTS' 'WITH' 'OPTIONS' '(' 'CREATE' ( ( ',' ( 'DETAILS' | 'STATUS' | 'CREATE' ) ) )* ')'
+	| 'SHOW' 'ALL' 'STATEMENT' 'HINTS' 
