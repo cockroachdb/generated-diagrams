@@ -2051,8 +2051,8 @@ create_table_stmt ::=
 	| 'CREATE' opt_persistence_temp_table 'TABLE' 'IF' 'NOT' 'EXISTS' table_name '(' opt_table_elem_list ')' opt_partition_by_table opt_table_with opt_create_table_on_commit opt_locality
 
 create_table_as_stmt ::=
-	'CREATE' opt_persistence_temp_table 'TABLE' table_name create_as_opt_col_list opt_table_with 'AS' select_stmt opt_create_as_data opt_create_table_on_commit
-	| 'CREATE' opt_persistence_temp_table 'TABLE' 'IF' 'NOT' 'EXISTS' table_name create_as_opt_col_list opt_table_with 'AS' select_stmt opt_create_as_data opt_create_table_on_commit
+	'CREATE' opt_persistence_temp_table 'TABLE' table_name create_as_opt_col_list opt_table_with create_as_source
+	| 'CREATE' opt_persistence_temp_table 'TABLE' 'IF' 'NOT' 'EXISTS' table_name create_as_opt_col_list opt_table_with create_as_source
 
 create_type_stmt ::=
 	'CREATE' 'TYPE' type_name 'AS' 'ENUM' '(' opt_enum_val_list ')'
@@ -2968,9 +2968,7 @@ opt_table_with ::=
 	opt_with_storage_parameter_list
 
 opt_create_table_on_commit ::=
-	'ON' 'COMMIT' 'PRESERVE' 'ROWS'
-	| 'ON' 'COMMIT' 'DELETE' 'ROWS'
-	| 'ON' 'COMMIT' 'DROP'
+	create_table_on_commit
 
 opt_locality ::=
 	locality
@@ -2980,8 +2978,9 @@ create_as_opt_col_list ::=
 	'(' create_as_table_defs ')'
 	| 
 
-opt_create_as_data ::=
-	'WITH' 'NO' 'DATA'
+create_as_source ::=
+	create_table_on_commit 'AS' select_stmt opt_create_as_data
+	| 'AS' select_stmt opt_create_as_data opt_create_table_on_commit
 
 opt_enum_val_list ::=
 	enum_val_list
@@ -3741,8 +3740,16 @@ partition_by_table ::=
 	partition_by
 	| 'PARTITION' 'ALL' 'BY' partition_by_inner
 
+create_table_on_commit ::=
+	'ON' 'COMMIT' 'PRESERVE' 'ROWS'
+	| 'ON' 'COMMIT' 'DELETE' 'ROWS'
+	| 'ON' 'COMMIT' 'DROP'
+
 create_as_table_defs ::=
 	( column_name create_as_col_qual_list ) ( ( ',' column_name create_as_col_qual_list | ',' family_def | ',' create_as_constraint_def ) )*
+
+opt_create_as_data ::=
+	'WITH' 'NO' 'DATA'
 
 enum_val_list ::=
 	( 'SCONST' ) ( ( ',' 'SCONST' ) )*
