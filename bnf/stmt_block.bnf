@@ -2827,6 +2827,9 @@ d_expr ::=
 	| '(' a_expr ')' '.' '*'
 	| '(' a_expr ')' '.' unrestricted_name
 	| '(' a_expr ')' '.' '@' 'ICONST'
+	| select_with_parens '.' '*'
+	| select_with_parens '.' unrestricted_name
+	| select_with_parens '.' '@' 'ICONST'
 	| '(' a_expr ')'
 	| func_expr
 	| select_with_parens
