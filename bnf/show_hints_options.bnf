@@ -1,4 +1,0 @@
-show_hints_options ::=
-	'DETAILS'
-	| 'STATUS'
-	| 'CREATE'
